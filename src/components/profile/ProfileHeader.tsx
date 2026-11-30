@@ -1,29 +1,33 @@
-import React from 'react';
-import { useProfile } from '../../hooks/useProfile';
-import { 
-  User, 
-  Briefcase, 
-  MapPin, 
-  Mail, 
-  Phone, 
-  Code2, 
-  Smartphone, 
-  Github, 
+import React from "react";
+import { useProfile } from "../../hooks/useProfile";
+import {
+  User,
+  Briefcase,
+  MapPin,
+  Mail,
+  Phone,
+  Code2,
+  Smartphone,
+  Github,
   Linkedin,
   CheckCircle2,
   // Edit3,
   Download,
-  ExternalLink
-} from 'lucide-react';
+  ExternalLink,
+} from "lucide-react";
 
 interface ProfileHeaderProps {
   onOpenEdit?: () => void;
   resumePdfUrl?: string;
 }
 
-export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ resumePdfUrl }) => {
+export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
+  resumePdfUrl,
+}) => {
   const { profile } = useProfile();
-  const pdfUrl = resumePdfUrl || "https://drive.google.com/file/d/1QMiu2THjXEVTN8fYv0vFzj0UMjBhNTxU/view?usp=drive_link";
+  const pdfUrl =
+    resumePdfUrl ||
+    "https://drive.google.com/file/d/16v_U93H_b6EUaM5yBpzUS85-ZWJqhAJk/view?usp=sharing?usp=drive_link";
 
   return (
     <div className="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-xl border border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
@@ -53,7 +57,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ resumePdfUrl }) =>
 
             <p className="text-sm sm:text-base font-semibold text-indigo-600 dark:text-cyan-300 flex items-center gap-2">
               <Briefcase className="w-4 h-4 text-indigo-500 dark:text-cyan-400" />
-              {profile.personal.title || "Frontend Software Engineer | React & React Native"}
+              {profile.personal.title ||
+                "Frontend Software Engineer | React & React Native"}
             </p>
 
             {/* Contact & Social Strip */}
@@ -136,7 +141,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ resumePdfUrl }) =>
                 key={idx}
                 className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-950/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 flex items-center gap-1.5"
               >
-                {role.includes('Mobile') ? (
+                {role.includes("Mobile") ? (
                   <Smartphone className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 ) : (
                   <Code2 className="w-3 h-3 text-indigo-600 dark:text-cyan-400" />

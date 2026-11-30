@@ -1,13 +1,13 @@
-import React from 'react';
-import { useProfile } from './hooks/useProfile';
-import { useTheme } from './context/ThemeContext';
-import { ProfileDashboard } from './components/profile/ProfileDashboard';
-import { 
-  Download, 
-  Code2, 
-  Github, 
-  Linkedin, 
-  Mail, 
+import React from "react";
+import { useProfile } from "./hooks/useProfile";
+import { useTheme } from "./context/ThemeContext";
+import { ProfileDashboard } from "./components/profile/ProfileDashboard";
+import {
+  Download,
+  Code2,
+  Github,
+  Linkedin,
+  Mail,
   ExternalLink,
   Sun,
   Moon,
@@ -15,21 +15,24 @@ import {
   Layers,
   GraduationCap,
   Sparkles,
-  Phone
-} from 'lucide-react';
+  Phone,
+} from "lucide-react";
 
 export const App: React.FC = () => {
   const { isLoaded, profile } = useProfile();
   const { theme, toggleTheme } = useTheme();
 
-  const RESUME_PDF_URL = "https://drive.google.com/file/d/1QMiu2THjXEVTN8fYv0vFzj0UMjBhNTxU/view?usp=drive_link";
+  const RESUME_PDF_URL =
+    "https://drive.google.com/file/d/16v_U93H_b6EUaM5yBpzUS85-ZWJqhAJk/view?usp=sharing?usp=drive_link";
 
   if (!isLoaded) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-indigo-600 dark:text-cyan-400">
         <div className="flex items-center gap-3">
           <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-          <span className="font-semibold tracking-wide">Loading Portfolio...</span>
+          <span className="font-semibold tracking-wide">
+            Loading Portfolio...
+          </span>
         </div>
       </div>
     );
@@ -38,7 +41,7 @@ export const App: React.FC = () => {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -63,7 +66,8 @@ export const App: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-                Frontend Software Engineer | React & React Native (Expo) Specialist
+                Frontend Software Engineer | React & React Native (Expo)
+                Specialist
               </p>
             </div>
           </div>
@@ -118,10 +122,10 @@ export const App: React.FC = () => {
             <button
               onClick={toggleTheme}
               className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition"
-              title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
+              title={`Switch to ${theme === "light" ? "Dark" : "Light"} Mode`}
               aria-label="Toggle color theme"
             >
-              {theme === 'light' ? (
+              {theme === "light" ? (
                 <Moon className="w-4 h-4 text-slate-700" />
               ) : (
                 <Sun className="w-4 h-4 text-amber-400" />
@@ -135,7 +139,7 @@ export const App: React.FC = () => {
       <nav className="border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md sticky top-16 z-40 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
           <button
-            onClick={() => scrollToSection('about')}
+            onClick={() => scrollToSection("about")}
             className="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800 transition flex items-center gap-1.5 flex-shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
@@ -143,7 +147,7 @@ export const App: React.FC = () => {
           </button>
 
           <button
-            onClick={() => scrollToSection('projects')}
+            onClick={() => scrollToSection("projects")}
             className="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800 transition flex items-center gap-1.5 flex-shrink-0"
           >
             <Code2 className="w-3.5 h-3.5 text-indigo-500" />
@@ -151,7 +155,7 @@ export const App: React.FC = () => {
           </button>
 
           <button
-            onClick={() => scrollToSection('experience')}
+            onClick={() => scrollToSection("experience")}
             className="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800 transition flex items-center gap-1.5 flex-shrink-0"
           >
             <Briefcase className="w-3.5 h-3.5 text-indigo-500" />
@@ -159,7 +163,7 @@ export const App: React.FC = () => {
           </button>
 
           <button
-            onClick={() => scrollToSection('skills')}
+            onClick={() => scrollToSection("skills")}
             className="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800 transition flex items-center gap-1.5 flex-shrink-0"
           >
             <Layers className="w-3.5 h-3.5 text-indigo-500" />
@@ -167,7 +171,7 @@ export const App: React.FC = () => {
           </button>
 
           <button
-            onClick={() => scrollToSection('education')}
+            onClick={() => scrollToSection("education")}
             className="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800 transition flex items-center gap-1.5 flex-shrink-0"
           >
             <GraduationCap className="w-3.5 h-3.5 text-indigo-500" />
@@ -186,7 +190,7 @@ export const App: React.FC = () => {
         <div>
           <span className="font-semibold text-slate-700 dark:text-slate-300">
             {profile.personal.name}
-          </span>{' '}
+          </span>{" "}
           • {profile.personal.title}
         </div>
 
